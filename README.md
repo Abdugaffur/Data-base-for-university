@@ -1,85 +1,85 @@
 # Westford Event Management Database
 
-`westford.accdb` — база данных для учета студентов, спортивных или иных мероприятий, регистрации участников, судей и результатов.
+`westford.accdb` is a Microsoft Access database for managing students, events, participant registrations, referees, and competition results.
 
-Проект разработан в Microsoft Access и предназначен в основном для локальной работы в среде Windows.
+The project is designed primarily for local use in Microsoft Windows.
 
-## Возможности
+## Features
 
-- хранение сведений о студентах;
-- ведение списка мероприятий и их расписания;
-- регистрация студентов на мероприятия;
-- учет судей;
-- внесение баллов и отметки победителя;
-- навигация по связанным данным через формы Access.
+- Store student information
+- Maintain a list of events and their schedules
+- Register students for events
+- Manage referee information
+- Enter scores and mark winners
+- Navigate related records through Microsoft Access forms
 
-## Структура базы данных
+## Database Structure
 
-### Основные таблицы
+### Main Tables
 
-| Таблица | Назначение |
+| Table | Purpose |
 |---|---|
-| `students` | Данные студентов |
-| `events` | События или мероприятия |
-| `registrations` | Связь студентов с выбранными событиями |
-| `refereel` | Данные судей |
-| `result` | Результаты регистрации и итоговые показатели |
+| `students` | Student information |
+| `events` | Events or competitions |
+| `registrations` | Links students to selected events |
+| `refereel` | Referee information |
+| `result` | Registration results and final scores |
 
-### Поля таблицы `students`
+### `students` Table Fields
 
-| Поле | Тип |
+| Field | Type |
 |---|---|
-| `student id` | Числовое |
-| `first name` | Короткий текст |
-| `last name` | Короткий текст |
-| `email id` | Короткий текст |
-| `phone number` | Короткий текст |
+| `student id` | Number |
+| `first name` | Short Text |
+| `last name` | Short Text |
+| `email id` | Short Text |
+| `phone number` | Short Text |
 
-### Поля таблицы `events`
+### `events` Table Fields
 
-| Поле | Тип |
+| Field | Type |
 |---|---|
-| `event id` | Числовое |
-| `event name` | Короткий текст |
-| `rules` | Длинный текст |
-| `criteria` | Длинный текст |
-| `schedule` | Дата и время |
+| `event id` | Number |
+| `event name` | Short Text |
+| `rules` | Long Text |
+| `criteria` | Long Text |
+| `schedule` | Date and Time |
 
-### Поля таблицы `registrations`
+### `registrations` Table Fields
 
-| Поле | Тип |
+| Field | Type |
 |---|---|
-| `registration id` | Числовое |
-| `student id` | Числовое, ссылка на `students` |
-| `event id` | Числовое, ссылка на `events` |
+| `registration id` | Number |
+| `student id` | Number; linked to `students` |
+| `event id` | Number; linked to `events` |
 
-### Поля таблицы `refereel`
+### `refereel` Table Fields
 
-| Поле | Тип |
+| Field | Type |
 |---|---|
-| `refereel id` | Числовое |
-| `name` | Короткий текст |
-| `email` | Короткий текст |
-| `phone` | Короткий текст |
+| `refereel id` | Number |
+| `name` | Short Text |
+| `email` | Short Text |
+| `phone` | Short Text |
 
-### Поля таблицы `result`
+### `result` Table Fields
 
-| Поле | Тип |
+| Field | Type |
 |---|---|
-| `result id` | Числовое |
-| `registration id` | Числовое, ссылка на `registrations` |
-| `score` | Числовое |
-| `winner` | Да/Нет |
-| `refereel id` | Числовое, ссылка на `refereel` |
+| `result id` | Number |
+| `registration id` | Number; linked to `registrations` |
+| `score` | Number |
+| `winner` | Yes/No |
+| `refereel id` | Number; linked to `refereel` |
 
-## Связи
+## Relationships
 
-- один студент может иметь несколько регистраций;
-- одно мероприятие может иметь несколько регистраций;
-- каждая регистрация может быть связана с результатом;
-- судья может быть связан с одним или несколькими результатами.
+- One student can have multiple registrations.
+- One event can have multiple registrations.
+- A registration can have an associated result.
+- A referee can be associated with one or more results.
 
-Основные связи базы:
+Main database relationships:
 
 ```text
 students ──< registrations >── events
@@ -87,54 +87,54 @@ students ──< registrations >── events
                    └── result >── refereel
 ```
 
-## Интерфейс
+## User Interface
 
-В базе реализованы следующие формы:
+The database includes the following forms:
 
-| Форма | Назначение |
+| Form | Purpose |
 |---|---|
-| `frmstudents` | Работа со студентами |
-| `subfrmRegistration` | Регистрация участников |
-| `result subform` | Просмотр или ввод результатов |
-| `result subform1` | Дополнительная форма результатов |
-| `subresult` | Подчиненная форма результатов |
+| `frmstudents` | Manage student records |
+| `subfrmRegistration` | Register participants |
+| `result subform` | View or enter results |
+| `result subform1` | Additional result form |
+| `subresult` | Subform for result records |
 
-## Требования
+## Requirements
 
-- Microsoft Windows;
-- Microsoft Access или Microsoft 365 с поддержкой открытия `.accdb`;
-- компонент Microsoft Access Database Engine совместимой разрядности, если база используется с внешним приложением или ODBC.
+- Microsoft Windows
+- Microsoft Access or Microsoft 365 with support for opening `.accdb` files
+- Microsoft Access Database Engine of the matching architecture if the database is used from an external application or through ODBC
 
-Для обычной работы в Microsoft Access компонент Database Engine дополнительно не требуется.
+Microsoft Access Database Engine is normally not required for standard use directly in Microsoft Access.
 
-## Запуск
+## Getting Started
 
-1. Сохраните папку проекта в доступном для записи месте.
-2. Откройте файл [`westford.accdb`](westford.accdb) в Microsoft Access.
-3. При появлении предупреждения о безопасности включите содержимое только если база получена из надежного источника.
-4. Используйте формы базы для ввода и просмотра данных.
+1. Save the project folder in a location where you have write access.
+2. Open [`westford.accdb`](westford.accdb) in Microsoft Access.
+3. If Access displays a security warning, enable content only when the database comes from a trusted source.
+4. Use the database forms to enter and view records.
 
-Не запускайте Access с правами администратора только ради открытия базы. Убедитесь, что для папки с файлом доступны права на чтение и запись, иначе база может не сохранять изменения.
+Do not run Microsoft Access with administrator privileges solely to open the database. Make sure the project folder has both read and write permissions, otherwise Access may not be able to save changes.
 
-## Резервное копирование
+## Backup
 
-Перед редактированием структуры базы выполните резервное копирование:
+Create a backup before editing the database structure:
 
 ```powershell
 Copy-Item .\westford.accdb .\westford-backup.accdb
 ```
 
-Рекомендуется регулярно копировать файл базы при завершении работы и хранить резервную копию отдельно от рабочего каталога.
+Regularly copy the database after completing work and store the backup separately from the active project folder.
 
-## Рекомендации по работе
+## Working Recommendations
 
-- не переименовывайте таблицы и поля без обновления всех связанных форм;
-- используйте уникальные идентификаторы для студентов, событий, регистраций и судей;
-- не добавляйте вручную отдельный файл базы после открытия одной копии в нескольких местах;
-- закрывайте базу только после завершения ввода данных;
-- перед размещением базы в сети проверьте совместимость локальной и сетевой конфигурации Microsoft Access.
+- Do not rename tables or fields without updating all related forms.
+- Use unique identifiers for students, events, registrations, and referees.
+- Do not open and edit the same database copy from multiple locations at the same time.
+- Close the database only after data entry is complete.
+- Before sharing the database over a network, verify the local and network configuration of Microsoft Access.
 
-## Структура проекта
+## Project Structure
 
 ```text
 proekt/
